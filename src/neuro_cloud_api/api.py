@@ -29,6 +29,7 @@ from .sources.base_source_async import BaseSourceAsync
 # Реализации
 from .sources.yadisk_source import YadiskSource
 from .sources.yadisk_source_async import YadiskSourceAsync
+from .sources.file_browser_source import FileBrowserSource
 
 # Factory и типы
 from .sources.source_factory import SourceFactory
@@ -63,6 +64,7 @@ __all__ = [
     # Реализации
     "YadiskSource",
     "YadiskSourceAsync",
+    "FileBrowserSource",
     # Factory и типы
     "SourceFactory",
     "SourceType",

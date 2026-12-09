@@ -5,6 +5,7 @@ from .base_source_async import BaseSourceAsync
 from .source_type import SourceType
 from .yadisk_source import YadiskSource
 from .yadisk_source_async import YadiskSourceAsync
+from .file_browser_source import FileBrowserSource
 from ..settings.config import NeuroCloudApiConfig
 from ..errors import SourceNotImplementedError
 
@@ -69,7 +70,7 @@ class SourceFactory:
             token = config.token
         elif source_type is not None:
             source_type_enum = SourceFactory.parse(source_type)
-            if token is None:
+            if token is None and source_type_enum != SourceType.FILE_BROWSER:
                 raise ValueError("Необходимо указать token или передать config")
         else:
             raise ValueError("Необходимо указать source_type или config")
@@ -79,6 +80,10 @@ class SourceFactory:
         # (единая semantics с create_async_source, см. фабрику async).
         if source_type_enum == SourceType.YANDEX_DISK:
             return YadiskSource(token=token)
+        elif source_type_enum == SourceType.FILE_BROWSER:
+            if config is None:
+                raise ValueError("Для File Browser необходимо передать config")
+            return FileBrowserSource(config.endpoint, config.username, config.password)
         elif source_type_enum == SourceType.GOOGLE_DRIVE:
             raise SourceNotImplementedError("Google Drive источник еще не реализован")
         elif source_type_enum == SourceType.S3:
@@ -113,7 +118,7 @@ class SourceFactory:
             token = config.token
         elif source_type is not None:
             source_type_enum = SourceFactory.parse(source_type)
-            if token is None:
+            if token is None and source_type_enum != SourceType.FILE_BROWSER:
                 raise ValueError("Необходимо указать token или передать config")
         else:
             raise ValueError("Необходимо указать source_type или config")
@@ -121,6 +126,8 @@ class SourceFactory:
         # Создаем соответствующий асинхронный источник на основе типа.
         if source_type_enum == SourceType.YANDEX_DISK:
             return YadiskSourceAsync(token=token)
+        elif source_type_enum == SourceType.FILE_BROWSER:
+            raise SourceNotImplementedError("File Browser поддерживает синхронный клиент")
         elif source_type_enum == SourceType.GOOGLE_DRIVE:
             raise SourceNotImplementedError("Google Drive асинхронный источник еще не реализован")
         elif source_type_enum == SourceType.S3:

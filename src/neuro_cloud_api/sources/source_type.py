@@ -5,6 +5,7 @@ class SourceType(Enum):
     YANDEX_DISK = "yandex_disk"
     GOOGLE_DRIVE = "google_drive"
     S3 = "s3"
+    FILE_BROWSER = "file_browser"
 
     @classmethod
     def from_string(cls, value: str) -> "SourceType":
@@ -33,4 +34,5 @@ class SourceType(Enum):
             SourceType.YANDEX_DISK,
             SourceType.GOOGLE_DRIVE,
             SourceType.S3,
+            SourceType.FILE_BROWSER,
         }
